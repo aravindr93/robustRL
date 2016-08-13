@@ -58,6 +58,7 @@ def train_agent(job_id,
         _slp = float(max_traj-min_traj); _slp = _slp/rwd_switch
         N = (min_traj if curr_return > rwd_switch \
         	else min_traj + (rwd_switch-curr_return)*_slp )
+	print np.ceil(N)
         return int(np.ceil(N))
 
     # =======================================================================
