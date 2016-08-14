@@ -13,8 +13,8 @@ def make_train_MDP():
     return _standard_half_cheetah()
 
 
-def make_test_MDP():
-    return _heavy_half_cheetah()
+def make_test_MDP(param=None):
+    return _heavy_half_cheetah(param)
 
 
 def make_custom_MDP():
@@ -41,25 +41,29 @@ def _heavy_walker():
 def _standard_half_cheetah():
     return GymEnv("HalfCheetah-v1")
 
-def _heavy_half_cheetah():
+def _heavy_half_cheetah(mass=None):
     #Make the torso heavy, default mass is 6.3
     e = GymEnv("HalfCheetah-v1")
     bm = np.array(e.env.model.body_mass)
     gs = np.array(e.env.model.geom_size)
-    bm[1] = 14; gs[1][0] = 0.1;
+    if mass == None:
+        bm[1] = 14
+    else:
+        bm[1] = mass
+    gs[1][0] = (0.05/3.5343)*bm[1];
     e.env.model.body_mass = bm; e.env.model.geom_size = gs;
     return e
 # =======================================================================================
 # Generate environment corresponding to the given mode
 
-def get_environment(env_mode):
+def get_environment(env_mode, param=None):
 
     modes = ['train', 'test', 'custom', 'standard', 'heavy', 'random']    
 
     if env_mode == 'train':
         env = make_train_MDP()
     elif env_mode == 'test':
-        env = make_test_MDP()
+        env = make_test_MDP(param)
     elif env_mode == 'custom':
         env = make_custom_MDP()
     elif env_mode == 'standard':

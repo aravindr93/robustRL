@@ -54,11 +54,15 @@ def train_agent(job_id,
 
     def traj_schedule(iter, curr_return):
         if iter == 0 and restart_file != None:
-            return min_traj
+            return min_traj 
+        if curr_return < 50:
+            print "300"
+            return 300
+       
         _slp = float(max_traj-min_traj); _slp = _slp/rwd_switch
         N = (min_traj if curr_return > rwd_switch \
         	else min_traj + (rwd_switch-curr_return)*_slp )
-	print np.ceil(N)
+        print np.ceil(N)
         return int(np.ceil(N))
 
     # =======================================================================
@@ -81,7 +85,7 @@ def train_agent(job_id,
             gamma, env_mode=env_mode, num_cpu=num_cpu, normalized_env=normalized_env)
 
         if evaluate_test:
-            test_curve[iter] = policy_evaluation(policy, 'test', num_episodes=10)
+            test_curve[iter] = policy_evaluation_parallel(policy, 'test', num_episodes=10)
 
         # save interim results
         if save_interim == True and iter % save_freq == 0 and iter > 0:
